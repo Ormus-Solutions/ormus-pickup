@@ -1,0 +1,14 @@
+{
+  "name": "ormus-pickup",
+  "description": "One plugin: the pickup skill, which restores session context at the start of a new Claude Code session.",
+  "owner": {
+    "name": "Ormus.Solutions"
+  },
+  "plugins": [
+    {
+      "name": "ormus-pickup",
+      "source": "./",
+      "description": "Restore session context at the start of a new Claude Code session. The inverse of /handoff."
+    }
+  ]
+}
