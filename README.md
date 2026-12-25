@@ -30,6 +30,8 @@
 
 > **Restore session context at the start of a new Claude Code session. The entry ritual — the inverse of /handoff.**
 
+Install it with one line: see [Install](#install).
+
 A Claude Code skill that reads a `HANDOFF.md` from the previous session, loads the relevant files, and orients Claude to continue work exactly where it left off. When no handoff exists, it falls back to inferring context from git history and filesystem signals.
 
 ## Why
@@ -40,14 +42,31 @@ For projects that never got a handoff written (you forgot, the session ended abr
 
 ## Install
 
+One line, as a Claude Code plugin:
+
 ```bash
-git clone https://github.com/HermeticOrmus/ormus-pickup ~/.claude/skills/pickup
+claude plugin install ormus-pickup --marketplace Ormus-Solutions/ormus-pickup
 ```
 
-Or as a Claude Code plugin:
+Tested on Claude Code 2.1.358. `claude plugin validate` says this one-step form needs 2.1.275 or later. On an older version, use two steps:
 
 ```bash
-claude plugin marketplace add HermeticOrmus/ormus-pickup
+claude plugin marketplace add Ormus-Solutions/ormus-pickup
+claude plugin install ormus-pickup@ormus-pickup
+```
+
+Installed as a plugin, the skill runs as `/ormus-pickup:pickup`.
+
+Or with the `skills` CLI (tested on 1.12.2), which puts the skill in `~/.agents/skills/pickup` and links it into `~/.claude/skills/pickup`:
+
+```bash
+npx skills add Ormus-Solutions/ormus-pickup -g -y
+```
+
+Fallback, by hand:
+
+```bash
+git clone https://github.com/Ormus-Solutions/ormus-pickup ~/.claude/skills/pickup
 ```
 
 Restart Claude Code so the skill registry picks it up.
